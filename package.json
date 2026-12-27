@@ -1,0 +1,17 @@
+{
+  "name": "bowling-duo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SHARED,SERVER,WEB -c yellow,cyan,magenta \"npm run build -w @bowling-duo/shared && tsc -p packages/shared/tsconfig.json --watch\" \"npm run dev -w @bowling-duo/server\" \"npm run dev -w @bowling-duo/web\"",
+    "build": "npm run build -w @bowling-duo/shared && npm run build -w @bowling-duo/server && npm run build -w @bowling-duo/web"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.6.3"
+  }
+}
